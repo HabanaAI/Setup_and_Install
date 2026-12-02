@@ -6,7 +6,7 @@
 # wget https://dlnavix.navercorp.com/cloud-images/Navix-Container-Base-9.6-20250708.0.x86_64.tar.xz
 # docker load -i Navix-Container-Base-9.6-20250708.0.x86_64.tar.xz 
 FROM navix-container-base-9.6-20250708.0.x86_64:latest
-ARG ARTIFACTORY_URL
+ARG REPO_SERVER
 ARG VERSION
 ARG REVISION
 ARG PYPI_URL
@@ -100,12 +100,12 @@ RUN wget -O /tmp/openmpi-${OPENMPI_VERSION}.tar.gz https://download.open-mpi.org
 
 RUN echo "[habanalabs]" > /etc/yum.repos.d/habanalabs.repo && \
     echo "name=Habana Navix Linux repo" >> /etc/yum.repos.d/habanalabs.repo && \
-    echo "baseurl=https://${ARTIFACTORY_URL}/artifactory/navix/9/9.6" >> /etc/yum.repos.d/habanalabs.repo && \
-    echo "gpgkey=https://${ARTIFACTORY_URL}/artifactory/navix/9/9.6/repodata/repomd.xml.key" >> /etc/yum.repos.d/habanalabs.repo && \
+    echo "baseurl=https://${REPO_SERVER}/navix/9/9.6" >> /etc/yum.repos.d/habanalabs.repo && \
+    echo "gpgkey=https://${REPO_SERVER}navix/9/9.6/repodata/repomd.xml.key" >> /etc/yum.repos.d/habanalabs.repo && \
     echo "gpgcheck=1" >> /etc/yum.repos.d/habanalabs.repo
 
 RUN _GPG_TEMP=$(mktemp -d) && \
-    wget -q -O "${_GPG_TEMP}/habana_pubkey" "https://${ARTIFACTORY_URL}/artifactory/gaudi-general/keyPairs/primary/public" && rpm --import "${_GPG_TEMP}/habana_pubkey" && \
+    wget -q -O "${_GPG_TEMP}/habana_pubkey" "https://${REPO_SERVER}/gaudi-general/keyPairs/primary/public" && rpm --import "${_GPG_TEMP}/habana_pubkey" && \
     rm -rf "${_GPG_TEMP}"
 
 RUN dnf install -y \

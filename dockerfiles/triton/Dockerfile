@@ -4,7 +4,7 @@
 #
 # HabanaLabs Dockerfile triton installer layer for Ubuntu 22.04
 FROM nvcr.io/nvidia/tritonserver:23.12-py3
-ARG ARTIFACTORY_URL
+ARG REPO_SERVER
 ARG PT_VERSION
 ARG VERSION
 ARG REVISION
@@ -12,7 +12,7 @@ ARG PYPI_URL
 ARG HABANA_PIP_VERSION="22.3"
 ARG PT_BUILD_REPO=gaudi-pt-modules
 ARG PT_PACKAGE_NAME="pytorch_modules-v"${PT_VERSION}"_"${VERSION}"_"${REVISION}".tgz"
-ARG PT_ARTIFACT_PATH="https://"${ARTIFACTORY_URL}"/artifactory/${PT_BUILD_REPO}/"${VERSION}"/"${REVISION}"/pytorch/ubuntu2204"
+ARG PT_ARTIFACT_PATH="https://"${REPO_SERVER}"/${PT_BUILD_REPO}/"${VERSION}"/"${REVISION}"/pytorch/ubuntu2204"
 ARG PT_EXTRACT_PATH="/root/habanalabs/pytorch_temp"
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -29,8 +29,9 @@ ENV OPAL_PREFIX=${MPI_ROOT}
 ENV MPICC=${MPI_ROOT}/bin/mpicc
 ENV RDMAV_FORK_SAFE=1
 ENV PYTHONPATH=/root:/usr/lib/habanalabs
-RUN echo "deb https://${ARTIFACTORY_URL}/artifactory/debian jammy main" | tee -a /etc/apt/sources.list && \
-    wget "https://${ARTIFACTORY_URL}/artifactory/api/gpg/key/public" && \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && update-ca-certificates && \
+    echo "deb https://${REPO_SERVER}/debian jammy main" | tee -a /etc/apt/sources.list && \
+    wget "https://${REPO_SERVER}/gaudi-general/keyPairs/primary/public" && \
     apt-key add public && rm public && apt-get update && \
     apt-get install -y libfdt-dev && \
     apt-get install -y --no-install-recommends \
@@ -39,7 +40,7 @@ RUN echo "deb https://${ARTIFACTORY_URL}/artifactory/debian jammy main" | tee -a
         habanalabs-firmware-tools="$VERSION"-"$REVISION" \
         habanalabs-graph="$VERSION"-"$REVISION" && \
     apt-get autoremove -y && rm -rf /var/lib/apt/lists/* && \
-    sed --in-place "/$ARTIFACTORY_URL/d" /etc/apt/sources.list
+    sed --in-place "\\#$REPO_SERVER#d" /etc/apt/sources.list
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libcairo2-dev \

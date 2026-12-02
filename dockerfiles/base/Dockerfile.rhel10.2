@@ -4,7 +4,7 @@
 #
 # HabanaLabs Dockerfile base installer layer for RedHat 10.2
 FROM registry.access.redhat.com/ubi10/ubi:10.2
-ARG ARTIFACTORY_URL
+ARG REPO_SERVER
 ARG VERSION
 ARG REVISION
 ARG PYPI_URL
@@ -19,6 +19,8 @@ RUN dnf install -y \
         python3-dnf-plugin-versionlock wget && \
     dnf versionlock add redhat-release* && \
     dnf clean all
+
+RUN rpm -e --nodeps openssl-fips-provider-so
 
 RUN dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm && \
     dnf clean all
@@ -105,12 +107,12 @@ RUN wget -O /tmp/openmpi-${OPENMPI_VERSION}.tar.gz https://download.open-mpi.org
 
 RUN echo "[habanalabs]" > /etc/yum.repos.d/habanalabs.repo && \
     echo "name=Habana RH10 Linux repo" >> /etc/yum.repos.d/habanalabs.repo && \
-    echo "baseurl=https://${ARTIFACTORY_URL}/artifactory/rhel/10/10.2" >> /etc/yum.repos.d/habanalabs.repo && \
-    echo "gpgkey=https://${ARTIFACTORY_URL}/artifactory/rhel/10/10.2/repodata/repomd.xml.key" >> /etc/yum.repos.d/habanalabs.repo && \
+    echo "baseurl=https://${REPO_SERVER}/rhel/10/10.2" >> /etc/yum.repos.d/habanalabs.repo && \
+    echo "gpgkey=https://${REPO_SERVER}/rhel/10/10.2/repodata/repomd.xml.key" >> /etc/yum.repos.d/habanalabs.repo && \
     echo "gpgcheck=1" >> /etc/yum.repos.d/habanalabs.repo
 
 RUN _GPG_TEMP=$(mktemp -d) && \
-    wget -q -O "${_GPG_TEMP}/habana_pubkey" "https://${ARTIFACTORY_URL}/artifactory/gaudi-general/keyPairs/primary/public" && rpm --import "${_GPG_TEMP}/habana_pubkey" && \
+    wget -q -O "${_GPG_TEMP}/habana_pubkey" "https://${REPO_SERVER}/gaudi-general/keyPairs/primary/public" && rpm --import "${_GPG_TEMP}/habana_pubkey" && \
     rm -rf "${_GPG_TEMP}"
 
 RUN dnf install -y \
