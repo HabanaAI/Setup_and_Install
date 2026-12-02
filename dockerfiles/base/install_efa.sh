@@ -38,7 +38,7 @@ case $ID in
         rm -rf RPMS/ROCKYLINUX8/x86_64/rdma-core/rdma*
         patch -f -p1 -i /tmp/tencentos_efa_patch.txt --reject-file=tencentos_efa_patch.rej --no-backup-if-mismatch
         tmp_dir_ofed=$(mktemp -d)
-        wget -O $tmp_dir_ofed/MLNX_OFED.tgz https://${ARTIFACTORY_URL}/artifactory/gaudi-installer/deps/MLNX_OFED_LINUX-5.8-3.0.7.0-rhel8.4-x86_64.tgz
+        wget -O $tmp_dir_ofed/MLNX_OFED.tgz https://${REPO_SERVER}/gaudi-installer/deps/MLNX_OFED_LINUX-5.8-3.0.7.0-rhel8.4-x86_64.tgz
         pushd $tmp_dir_ofed
         tar xf MLNX_OFED.tgz
         ofed_packages_path="mlnx-ofed"

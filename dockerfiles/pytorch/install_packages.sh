@@ -26,7 +26,7 @@ case "${BASE_NAME}" in
         OS_STRING="navix96"
     ;;
 esac
-PT_ARTIFACT_PATH="https://${ARTIFACTORY_URL}/artifactory/gaudi-pt-modules/${VERSION}/${REVISION}/pytorch/${OS_STRING}"
+PT_ARTIFACT_PATH="https://${REPO_SERVER}/gaudi-pt-modules/${VERSION}/${REVISION}/pytorch/${OS_STRING}"
 
 TMP_PATH=$(mktemp --directory)
 wget --no-verbose "${PT_ARTIFACT_PATH}/${PT_PACKAGE_NAME}"

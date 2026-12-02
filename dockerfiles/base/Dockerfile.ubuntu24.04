@@ -4,7 +4,7 @@
 #
 # HabanaLabs Dockerfile base installer layer for Ubuntu 24.04
 FROM ubuntu:noble
-ARG ARTIFACTORY_URL
+ARG REPO_SERVER
 ARG VERSION
 ARG REVISION
 ARG PYPI_URL
@@ -79,10 +79,10 @@ RUN wget -q -O /tmp/openmpi-${OPENMPI_VERSION}.tar.gz https://download.open-mpi.
     ./configure --prefix=${MPI_ROOT} --with-verbs && \
     make -j$(nproc) && make install && cd / && rm -rf /tmp/openmpi-${OPENMPI_VERSION}.tar.gz /tmp/openmpi-${OPENMPI_VERSION}
 
-RUN wget -O- https://${ARTIFACTORY_URL}/artifactory/api/gpg/key/public | gpg --dearmor -o /usr/share/keyrings/habana-artifactory.gpg && \
+RUN wget -O- https://${REPO_SERVER}/gaudi-general/keyPairs/primary/public | gpg --dearmor -o /usr/share/keyrings/habana-artifactory.gpg && \
     chown root:root /usr/share/keyrings/habana-artifactory.gpg && \
     chmod 644 /usr/share/keyrings/habana-artifactory.gpg  && \
-    echo "deb [signed-by=/usr/share/keyrings/habana-artifactory.gpg] https://${ARTIFACTORY_URL}/artifactory/debian noble main" | tee -a /etc/apt/sources.list && \
+    echo "deb [signed-by=/usr/share/keyrings/habana-artifactory.gpg] https://${REPO_SERVER}/debian noble main" | tee -a /etc/apt/sources.list && \
     cp /etc/dpkg/dpkg.cfg.d/excludes /etc/dpkg/dpkg.cfg.d/excludes.bak && \
     sed -i '/path-exclude=\/usr\/share\/doc/d' /etc/dpkg/dpkg.cfg.d/excludes && \
     apt-get update && apt-get upgrade -y && \
@@ -93,7 +93,7 @@ RUN wget -O- https://${ARTIFACTORY_URL}/artifactory/api/gpg/key/public | gpg --d
         habanalabs-graph="$VERSION"-"$REVISION" && \
     apt-get autoremove && rm -rf /var/lib/apt/lists/* && \
     mv -f /etc/dpkg/dpkg.cfg.d/excludes.bak /etc/dpkg/dpkg.cfg.d/excludes && \
-    sed -i "/$ARTIFACTORY_URL/d" /etc/apt/sources.list
+    sed -i "\\#$REPO_SERVER#d" /etc/apt/sources.list
 
 RUN python3 -m pip install habana_media_loader=="${VERSION}"."${REVISION}" --extra-index-url ${PYPI_URL}
 
