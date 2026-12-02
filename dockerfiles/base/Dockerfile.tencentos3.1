@@ -4,7 +4,7 @@
 #
 # HabanaLabs Dockerfile base installer layer for TencentOS 3.1
 FROM tencentos/tencentos_server31_mini:20230630
-ARG ARTIFACTORY_URL
+ARG REPO_SERVER
 ARG VERSION
 ARG REVISION
 ARG PYPI_URL
@@ -83,11 +83,11 @@ RUN wget -q -O /tmp/openmpi-${OPENMPI_VERSION}.tar.gz https://download.open-mpi.
 
 RUN echo "[habanalabs]" > /etc/yum.repos.d/habanalabs.repo && \
     echo "name=Habana TC31 Linux repo" >> /etc/yum.repos.d/habanalabs.repo && \
-    echo "baseurl=https://${ARTIFACTORY_URL}/artifactory/tencentos/3/3.1" >> /etc/yum.repos.d/habanalabs.repo && \
-    echo "gpgkey=https://${ARTIFACTORY_URL}/artifactory/tencentos/3/3.1/repodata/repomd.xml.key" >> /etc/yum.repos.d/habanalabs.repo
+    echo "baseurl=https://${REPO_SERVER}/tencentos/3/3.1" >> /etc/yum.repos.d/habanalabs.repo && \
+    echo "gpgkey=https://${REPO_SERVER}/tencentos/3/3.1/repodata/repomd.xml.key" >> /etc/yum.repos.d/habanalabs.repo
 
 RUN _GPG_TEMP=$(mktemp -d) && \
-    wget -q -O "${_GPG_TEMP}/habana_pubkey" "https://${ARTIFACTORY_URL}/artifactory/gaudi-general/keyPairs/primary/public" && rpm --import "${_GPG_TEMP}/habana_pubkey" && \
+    wget -q -O "${_GPG_TEMP}/habana_pubkey" "https://${REPO_SERVER}/gaudi-general/keyPairs/primary/public" && rpm --import "${_GPG_TEMP}/habana_pubkey" && \
     rm -rf "${_GPG_TEMP}"
 
 RUN dnf install -y \
