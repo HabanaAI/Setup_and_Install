@@ -7,9 +7,15 @@ ifdef CUSTOM_PYTHON_VERSION
 endif
 
 ifdef TORCH_TYPE
-    ifeq ($(TORCH_TYPE),upstream)
-		IMAGE_NAME = pytorch-upstream-installer-$(BUILD_OS)-$(PT_VERSION)
+  ifeq ($(TORCH_TYPE),upstream)
+    ifdef CUSTOM_TYPE
+      ifeq ($(CUSTOM_TYPE),ubuntu22.04-py311)
+		IMAGE_NAME = pytorch-upstream-installer-$(PT_VERSION)-py311
+      endif
+    else
+		IMAGE_NAME = pytorch-upstream-installer-$(PT_VERSION)
     endif
+  endif
 endif
 
 DOCKER_BUILD_ARGS := $(DOCKER_BUILD_ARGS) --build-arg PT_VERSION=$(PT_VERSION)

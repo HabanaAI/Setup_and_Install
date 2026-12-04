@@ -30,10 +30,6 @@ This folder contains Gaudi dockerfiles and makefiles that can be used to build H
 | rhel9.6            |       Yes      |       Yes      |               |
 | rhel9.8            |       Yes      |       Yes      |               |
 | rhel10.2           |       Yes      |       Yes      |               |
-| tencentos3.1       |       Yes      |                |               |
-| tencentos3.1-conda |       Yes      |                |               |
-| navix9.4           |       Yes      |                |               |
-| navix9.6           |       Yes      |                |               |
 
 <br/>
 You can also build triton-installer, which is based on ubuntu22.04 OS

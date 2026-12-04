@@ -8,10 +8,9 @@ PYTHON_SUFFIX=py$(subst .,,$(CUSTOM_PYTHON_VERSION))
 TORCH_TYPE ?= fork
 
 REPO_SERVER ?= repositories.intel.com/gaudisw
-PT_VERSION ?= 2.13.0
-RELEASE_VERSION ?= 1.24.2
-RELEASE_BUILD_ID ?= 481
-PYPI_URL ?= https://pypi.org/simple/
+PT_VERSION ?= 2.14.1
+RELEASE_VERSION ?= 1.24.3
+RELEASE_BUILD_ID ?= 270
 
 BASE_IMAGE_URL ?= base-installer-$(BUILD_OS)
 ifdef CUSTOM_PYTHON_VERSION

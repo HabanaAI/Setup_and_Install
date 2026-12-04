@@ -8,8 +8,13 @@ if [ -z "$PYTHON_SUFFIX" ]; then
 else
     PT_PACKAGE_NAME="pytorch_modules_${PYTHON_SUFFIX}-v${PT_VERSION}_${VERSION}_${REVISION}.tgz"
 fi
-OS_STRING="ubuntu${OS_NUMBER}"
 case "${BASE_NAME}" in
+    *ubuntu22.04*)
+        OS_STRING="ubuntu2204"
+    ;;
+    *ubuntu24.04*)
+        OS_STRING="ubuntu2404"
+    ;;
     *rhel9.6*)
         OS_STRING="rhel96"
     ;;
@@ -18,15 +23,6 @@ case "${BASE_NAME}" in
     ;;
     *rhel10.2*)
         OS_STRING="rhel102"
-    ;;
-    *tencentos3*)
-        OS_STRING="tencentos31"
-    ;;
-    *navix9.4*)
-        OS_STRING="navix94"
-    ;;
-    *navix9.6*)
-        OS_STRING="navix96"
     ;;
 esac
 PT_ARTIFACT_PATH="https://${REPO_SERVER}/gaudi-pt-modules/${VERSION}/${REVISION}/pytorch/${OS_STRING}"

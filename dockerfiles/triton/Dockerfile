@@ -1,8 +1,17 @@
-# Copyright (c) 2023 HabanaLabs, Ltd.
-#
+# Copyright (C) 2023 Intel Corporation.  All rights reserved.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # SPDX-License-Identifier: Apache-2.0
-#
-# HabanaLabs Dockerfile triton installer layer for Ubuntu 22.04
+
 FROM nvcr.io/nvidia/tritonserver:23.12-py3
 ARG REPO_SERVER
 ARG PT_VERSION
@@ -14,6 +23,15 @@ ARG PT_BUILD_REPO=gaudi-pt-modules
 ARG PT_PACKAGE_NAME="pytorch_modules-v"${PT_VERSION}"_"${VERSION}"_"${REVISION}".tgz"
 ARG PT_ARTIFACT_PATH="https://"${REPO_SERVER}"/${PT_BUILD_REPO}/"${VERSION}"/"${REVISION}"/pytorch/ubuntu2204"
 ARG PT_EXTRACT_PATH="/root/habanalabs/pytorch_temp"
+
+LABEL name="Habana Triton installer layer for Gaudi."
+LABEL summary="Habana Triton installer layer for Gaudi - Ubuntu 22.04"
+LABEL description="Habana Triton installer layer for Gaudi. This container image is intended for demo purposes only and not intended for production use. To receive expanded security maintenance from Canonical on the Ubuntu base layer, you may follow the [how-to](https://documentation.ubuntu.com/pro-client/en/docs/howtoguides/enable_in_dockerfile/) guide to enable Ubuntu Pro in a Dockerfile which will require the image to be rebuilt."
+LABEL release="${VERSION}-${REVISION}"
+LABEL version="${VERSION}-${REVISION}"
+LABEL vendor="Intel Corp."
+LABEL licenses="Apache-2.0"
+LABEL source="https://github.com/HabanaAI/Setup_and_Install"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV GC_KERNEL_PATH=/usr/lib/habanalabs/libtpc_kernels.so
